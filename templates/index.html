@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Currency Converter</h2>
+
+    <form method="POST">
+
+        <label>ENTER AMOUNT</label>
+        <input type="number" name="amount" value="1" required>
+
+        <div class="dropdown">
+
+            
+            <div class="from">
+                <p>From</p>
+                <select name="from">
+                    {% for curr in currencies %}
+                    <option value="{{ curr }}">{{ curr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- ARROW -->
+            <div class="icon">⇄</div>
+
+            <!-- TO -->
+            <div class="to">
+                <p>To</p>
+                <select name="to">
+                    {% for curr in currencies %}
+                    <option value="{{ curr }}">{{ curr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Get Exchange Rate</button>
+    </form>
+
+</div>
+
+</body>
+</html>
